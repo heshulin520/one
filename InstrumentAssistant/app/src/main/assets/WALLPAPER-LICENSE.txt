@@ -1,0 +1,31 @@
+Bundled wallpaper: Santorini - Panorama del tramonto da Oia - Grecia -
+agosto 2018, photograph by Sidvics, photographed 2018-08-24.
+Source: https://commons.wikimedia.org/wiki/File:Santorini_-_Panorama_del_tramonto_da_Oia_-_Grecia_-_agosto_2018.jpg
+Original: https://upload.wikimedia.org/wikipedia/commons/c/c3/Santorini_-_Panorama_del_tramonto_da_Oia_-_Grecia_-_agosto_2018.jpg
+License: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+wallpaper-oia.jpg is resized to 2560 x 963 with JPEG recompression, without
+changing its aspect ratio, from the original 5641 x 2122 photograph.
+The resized photograph is distributed under the same CC BY-SA 4.0 license.
+Preparation: scripts/prepare-launcher-wallpaper.py.
+At runtime the app center-crops the photograph for the screen and creates a
+downsampled, blurred version for glass panels. The displayed photo derivatives,
+including the blurred photo, remain under CC BY-SA 4.0. Application code and
+other independent assets are not covered by the photograph's license.
+
+The previously bundled Sunset 2007-1 photograph by Alvesgaspar has been
+removed from the APK; its local source evidence remains in the workspace.
+Source: https://commons.wikimedia.org/wiki/File:Sunset_2007-1.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+No endorsement by either photographer is implied. Photo licenses are
+separate from application code.
+
+UI icons: Google Material Design Icons, outlined variant.
+Source: https://github.com/google/material-design-icons
+License: Apache License 2.0, included as MATERIAL-ICONS-LICENSE.txt.
+Download mapping: scripts/prepare-launcher-icons.ps1.
+
+Xiaoba website screenshots are used only as local design reference evidence.
+No Xiaoba screenshot, wallpaper, logo, vehicle asset, or proprietary service
+is bundled in this application.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">本地音乐测试播放器</string>
+    <string name="description">两段原创合成纯音乐，配蓝色/琥珀色封面与同步演示文字；非人声歌词或商业歌曲。低音量播放，每 30 秒循环。不联网、不扫描音乐库、不连接车辆。</string>
+    <string name="previous">上一首</string>
+    <string name="play_pause">播放 / 暂停</string>
+    <string name="next">下一首</string>
+    <string name="stop">停止播放</string>
+    <string name="dashboard">打开环抱仪表助手</string>
+    <string name="channel">本地音乐测试</string>
+    <string name="artist">原创纯音乐 / 同步演示文字</string>
+    <string name="notification_description">本地原创测试音频；未接入车辆</string>
+</resources>

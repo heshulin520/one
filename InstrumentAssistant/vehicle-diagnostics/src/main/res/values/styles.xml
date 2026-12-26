@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="DiagnosticTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#17665C</item>
+        <item name="android:statusBarColor">#123C37</item>
+        <item name="android:navigationBarColor">#123C37</item>
+        <item name="android:windowBackground">#F3F5F1</item>
+    </style>
+</resources>

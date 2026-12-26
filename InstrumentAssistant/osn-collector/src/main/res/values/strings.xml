@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OSN 采集器</string>
+    <string name="heading">LYNK OS N 只读采集器</string>
+    <string name="subheading">应用、系统与 OTA 只读盘点 / 0.2.1</string>
+    <string name="safety_notice">请安全停车并保持 P 挡。只读取系统公开信息、已安装应用清单和当前账号可读取的文件；不 root、不改 ADB、不改工程设置、不绕过签名、不联网、不自动上传。</string>
+    <string name="copy_notice">两个复制开关默认关闭。APK、系统框架和 OTA 包可能产生数 GB 数据；系统会自动检查空间，但建议先运行轻量清单，再确认目标后提取。</string>
+    <string name="copy_apks">复制 PackageManager 标记为可读取的 APK 与 split APK</string>
+    <string name="extract_system_assets">复制系统框架、权限配置、可读固件/更新包</string>
+    <string name="collect">开始只读盘点</string>
+    <string name="export_zip">导出完整 ZIP 到 U 盘 / 下载目录</string>
+    <string name="save_downloads">直接保存 ZIP 到车机下载目录</string>
+    <string name="open_folder">打开采集目录</string>
+    <string name="preparing">正在准备</string>
+    <string name="idle">尚未采集。建议先不勾选复制，运行一次轻量盘点。</string>
+    <string name="select_destination">请选择 U 盘或车机存储中的保存位置；取消不会删除本地采集结果。</string>
+    <string name="export_cancelled">已取消导出。本次采集仍保存在车机应用目录。</string>
+    <string name="export_failed">导出失败，请检查目标存储是否只读或空间不足。</string>
+    <string name="export_unverified">已写入，但系统不允许读回校验；请核对文件大小。</string>
+    <string name="exported">ZIP 已写入并读回校验通过。</string>
+    <string name="saved_downloads">ZIP 已保存到：\n%1$s</string>
+    <string name="download_denied">没有存储写入权限，已改为使用系统文件选择器导出。</string>
+    <string name="operation_failed">操作失败：%1$s</string>
+    <string name="read_only_limits">边界：普通未提权应用不能读取任意 /data/app、/data/ota 或 /cache 文件，也不能代替 ADB 或平台签名。清单中的路径可见不代表文件可复制；每个文件的可读性、复制和 SHA-256 结果都写入报告。反编译在电脑上执行，更新包只分析，不安装、不刷入。</string>
+</resources>

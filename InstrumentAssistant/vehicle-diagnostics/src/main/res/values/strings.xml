@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">车机只读诊断</string>
+    <string name="heading">车机只读诊断 / 0.2.4 联合排查</string>
+    <string name="notice">请保持 P 挡安全停车。本次补采 CarSignal / DIM 公开成员、助手权限、原车导航服务和固件构建标识；不调用这些车辆接口。报告含时间、随机报告号及两个助手版本，用于人工配对。实时数据在仪表助手“一键联合检查”采集，两份 JSON 和仪表照片一起回传。不车控、不接管互联、不投屏、不改设置、不联网，不自动上传。</string>
+    <string name="refresh">刷新报告</string>
+    <string name="copy">复制报告</string>
+    <string name="export">导出报告</string>
+    <string name="copied">报告已复制，请只粘贴到你信任的位置</string>
+    <string name="exported">报告已保存并读回校验通过，请通过手机或 U 盘转回电脑</string>
+    <string name="export_unverified">已写入，但系统不允许读回校验；请检查文件大小，或保存到应用目录</string>
+    <string name="save_local">保存到应用目录（不调用系统文件选择器）</string>
+    <string name="collecting">正在后台采集并备份报告，请稍候</string>
+    <string name="backup_ready">报告已备份：%1$d 字节；导出失败仍可复制或保存到应用目录</string>
+    <string name="preparing_export">正在备份本次导出内容</string>
+    <string name="select_destination">请选择保存位置；取消不会丢失报告</string>
+    <string name="saving">正在后台写入并校验，请稍候</string>
+    <string name="local_saved">已保存并校验。用文件管理器打开以下路径传出文件：\n%1$s</string>
+    <string name="operation_failed">操作失败，已有报告不会清除；可重试、复制或保存到应用目录</string>
+    <string name="error_detail">%1$s [%2$s]</string>
+    <string name="copy_too_large">报告较大，不直接放入系统剪贴板；请保存到应用目录或导出文件</string>
+    <string name="copy_failed">复制失败，请保存到应用目录或拍下报告页面</string>
+    <string name="export_unavailable">系统文件保存界面不可用，请保存到应用目录或复制报告</string>
+    <string name="export_failed">保存失败，请保存到应用目录，或换一个可写位置</string>
+    <string name="export_cancelled">已取消保存，报告仍在本页面</string>
+    <string name="report_intro">只读报告：权限检查针对本诊断应用，不代表仪表助手或系统应用权限。只保留车辆相关应用元信息，不保存其他应用清单，不读取 VIN、序列号、账号、电话标识、网络地址或歌曲信息。只检查车载类与公开方法是否可见，不创建车辆对象、不调用车辆方法。未探测 ADB 或绕过鉴权。</string>
+</resources>

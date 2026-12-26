@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="scene_preview" type="id" />
+    <item name="scene_tab_theme" type="id" />
+    <item name="scene_tab_tasks" type="id" />
+    <item name="scene_tab_link" type="id" />
+    <item name="scene_arm" type="id" />
+    <item name="scene_stop" type="id" />
+    <item name="scene_cover" type="id" />
+    <item name="scene_lyrics" type="id" />
+    <item name="scene_inject" type="id" />
+    <item name="scene_events" type="id" />
+    <item name="scene_event_value" type="id" />
+    <item name="scene_add" type="id" />
+    <item name="scene_parked" type="id" />
+    <item name="scene_home_projection" type="id" />
+    <item name="scene_home_second_window" type="id" />
+    <item name="scene_home_direct_projection" type="id" />
+    <item name="scene_home_light_projection" type="id" />
+    <item name="scene_home_dim_diagnostic" type="id" />
+    <item name="scene_direct_projection" type="id" />
+    <item name="scene_diagnostic" type="id" />
+    <item name="scene_car_info" type="id" />
+    <item name="scene_simulator" type="id" />
+    <item name="projection_quick_share" type="id" />
+    <item name="scene_wallpaper_next" type="id" />
+    <item name="scene_wallpaper_pick" type="id" />
+    <item name="scene_wallpaper_restore" type="id" />
+    <item name="scene_wallpaper_pick_video" type="id" />
+    <item name="scene_wallpaper_stop_video" type="id" />
+    <item name="scene_wallpaper_apply_system" type="id" />
+    <item name="scene_pilot_status" type="id" />
+    <item name="scene_pilot_open" type="id" />
+    <item name="scene_pilot_auto" type="id" />
+</resources>

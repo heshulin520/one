@@ -1,0 +1,11 @@
+Demo cover: Sunset 2007-1, photograph by Alvesgaspar.
+Source: https://commons.wikimedia.org/wiki/File:Sunset_2007-1.jpg
+Original: https://upload.wikimedia.org/wikipedia/commons/5/58/Sunset_2007-1.jpg
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Changes by Instrument Assistant: square crop, resize, violet shadow color grade.
+The derivative demo-cover.jpg and derived blurred background are distributed
+under CC BY-SA 3.0. No endorsement by the photographer is implied.
+This image is demo artwork, not the current track's album cover.
+This artwork license is separate from application code.

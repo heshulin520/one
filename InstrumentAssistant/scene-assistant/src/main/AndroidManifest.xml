@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="dev.instrument.testplayer.ACCESS_SESSION" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <queries>
+        <package android:name="com.netease.cloudmusic.iot" />
+        <intent><action android:name="com.autonavi.amapauto.aidl.json_protocol_service" /></intent>
+    </queries>
+    <application android:allowBackup="false" android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@drawable/ic_study" android:label="@string/scene_app_name"
+        android:supportsRtl="true" android:theme="@style/StudyTheme">
+        <activity android:name="dev.instrument.embracestudy.SceneAssistantActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name="dev.instrument.embracestudy.ParkedProjectionActivity" android:exported="false" />
+        <activity android:name="dev.instrument.embracestudy.DataConnectionActivity" android:exported="false" />
+    </application>
+</manifest>

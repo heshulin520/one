@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scene_app_name">场景助手（测试）</string>
+    <string name="scene_title">仪表助手 · 环抱主题与场景</string>
+    <string name="scene_notice">主题与场景统一入口 · 未验证实车兼容 · 不替代原车仪表</string>
+    <string name="scene_theme">仪表主题</string>
+    <string name="scene_tasks">场景任务</string>
+    <string name="scene_link">接口联调</string>
+    <string name="scene_cover">封面背景</string>
+    <string name="scene_lyrics">歌词仪表</string>
+    <string name="scene_music_need_access">音乐：需一次通知使用权，自动识别 QQ音乐 / 爱趣听 / 椒盐音乐 / 网易云</string>
+    <string name="scene_waiting">等待音乐 · 车速 / 转速未连接</string>
+    <string name="scene_simulation">模拟器演练素材 / 非真实车辆或导航</string>
+    <string name="scene_music_status">音乐：%1$s · 车辆数据未连接</string>
+    <string name="scene_music_status_source">音乐：%1$s · %2$s · 车辆数据未连接</string>
+    <string name="scene_traffic_demo_note">红绿灯胶囊：本地演示（红 → 绿 → 黄循环），非真实路口；停车投屏只显示导航上报的灯色与读秒。</string>
+    <string name="scene_theme_description">固定内收，沿用恢复的环抱绘制、封面取色和进度条。未收到音乐时不填演示歌曲。</string>
+    <string name="scene_add">添加规则</string>
+    <string name="scene_arm">启用前台演练</string>
+    <string name="scene_stop">停止演练</string>
+    <string name="scene_trip">重置演练行程</string>
+    <string name="scene_tasks_description">参考计划任务的触发与去重语义。仅模拟器、仅前台、仅控制本页预览；不会开启物理仪表、启动其他应用或写入车辆。</string>
+    <string name="scene_device_blocked">实车演练入口关闭。真实场景触发、后台任务及车辆动作未实现，不会监听车门、挡位、蓝牙或 WiFi。</string>
+    <string name="scene_no_rules">还没有规则；保存规则不会自动启用。</string>
+    <string name="scene_delete">删除</string>
+    <string name="scene_save">保存</string>
+    <string name="scene_cancel">取消</string>
+    <string name="scene_invalid">参数无效：车速 1–260，延迟 0–30 秒，连接名称最多 80 字。</string>
+    <string name="scene_limit">最多保存 16 条规则。</string>
+    <string name="scene_threshold">车速阈值（km/h，仅车速规则使用）</string>
+    <string name="scene_delay">延迟秒数（0–30）</string>
+    <string name="scene_filter">连接名称 / 地址（蓝牙或 WiFi，空白为任意）</string>
+    <string name="scene_once">每演练行程一次（车速 / 挡位 / 通电规则）</string>
+    <string name="scene_gear_label">目标挡位（仅挡位规则使用）</string>
+    <string name="scene_inject">注入演练事件</string>
+    <string name="scene_event_value">车速数字或连接名称</string>
+    <string name="scene_link_description">本应用的公开只读适配器与停车投屏。物理投屏需手动停车确认，应用独立激活 OEM DIM 后显示到屏幕 2，并常驻到手动停止或退后台；规则演练不能调用该入口。</string>
+    <string name="scene_simulator">模拟器单屏 / 双屏演示</string>
+    <string name="scene_parked">手动停车投屏测试</string>
+    <string name="scene_home_projection">DIM 投屏</string>
+    <string name="scene_home_projection_hint">点击进入 · 三通道 · 诊断在同页</string>
+    <string name="scene_home_second_window">双屏模拟窗口</string>
+    <string name="scene_home_direct_projection">官方直投</string>
+    <string name="scene_home_light_projection">轻量 DIM</string>
+    <string name="scene_home_dim_diagnostic">DIM 诊断</string>
+    <string name="scene_group_preview_projection">画面 / 投屏控制</string>
+    <string name="scene_group_sections">功能分区</string>
+    <string name="scene_group_rules">规则</string>
+    <string name="scene_group_inject">事件注入</string>
+    <string name="scene_group_tools">工具</string>
+    <string name="scene_group_wallpaper_local">助手壁纸 · 仅本页</string>
+    <string name="scene_group_wallpaper_system">车机壁纸 · 会影响桌面</string>
+    <string name="scene_link_dedupe_notice">投屏与诊断已统一到首页「投屏控制」，不再重复列出。</string>
+    <string name="scene_group_pilot">领航红绿灯联动</string>
+    <string name="scene_pilot_installed">已检测到红绿灯领航 %1$s；开始投屏时自动拉起并回到投屏页</string>
+    <string name="scene_pilot_absent">未检测到红绿灯领航 App（com.mojoxing.light），安装后可在开始投屏时自动拉起</string>
+    <string name="scene_pilot_open">打开领航（微信登录）</string>
+    <string name="scene_pilot_open_failed">未检测到红绿灯领航 App</string>
+    <string name="scene_pilot_auto_on">投屏自动联动：开</string>
+    <string name="scene_pilot_auto_off">投屏自动联动：关</string>
+    <string name="scene_pilot_note">领航是独立的闭源应用，本助手只负责在投屏启动时自动拉起它，不读取、不修改也不绕过它的微信登录和红绿灯数据；仪表盘红绿灯仍只显示导航协议上报的灯色与读秒。</string>
+    <string name="scene_wallpaper_hint">助手内壁纸（仅本页显示，不进仪表投屏）：双击或左右滑切换内置壁纸</string>
+    <string name="scene_wallpaper_system_hint">车机壁纸会改系统桌面背景，和解锁后的桌面一起变；助手内壁纸不受影响</string>
+    <string name="scene_wallpaper_apply_system">设为车机壁纸</string>
+    <string name="scene_wallpaper_system_applied">已提交设为车机壁纸，桌面刷新后可见</string>
+    <string name="scene_wallpaper_system_not_allowed">车机策略禁止修改壁纸，未做任何改动</string>
+    <string name="scene_wallpaper_system_unsupported">该车机不提供系统壁纸服务，桌面可能由主题应用自绘</string>
+    <string name="scene_wallpaper_system_failed">设置车机壁纸失败，原壁纸保持不变</string>
+    <string name="scene_wallpaper_system_no_picture">请先选一张壁纸再设到车机</string>
+    <string name="scene_wallpaper_next">下一张</string>
+    <string name="scene_wallpaper_pick">选本地图片</string>
+    <string name="scene_wallpaper_restore">恢复内置</string>
+    <string name="scene_wallpaper_applied">已设置本地壁纸（仅本地副本，未上传）</string>
+    <string name="scene_wallpaper_import_failed">图片导入失败，请使用其他图片</string>
+    <string name="scene_wallpaper_no_picker">设备没有图片选择器</string>
+    <string name="scene_wallpaper_restored">已恢复内置壁纸</string>
+    <string name="scene_wallpaper_restore_failed">无法删除本地壁纸副本</string>
+    <string name="scene_wallpaper_pick_video">选视频壁纸(MP4)</string>
+    <string name="scene_wallpaper_stop_video">停止视频壁纸</string>
+    <string name="scene_wallpaper_no_video_picker">设备没有视频选择器</string>
+    <string name="scene_wallpaper_video_applied">视频壁纸已设置，仅本地副本</string>
+    <string name="scene_wallpaper_video_failed">视频无法播放，已保持静态壁纸</string>
+    <string name="scene_wallpaper_video_too_large">视频超过 120MB，未导入</string>
+    <string name="scene_wallpaper_video_stopped">已停止视频壁纸，恢复静态壁纸</string>
+    <string name="scene_direct_projection">直接投屏屏幕 2</string>
+    <string name="scene_diagnostic">联合接口检查</string>
+    <string name="scene_rules_count">已保存 %1$d 条规则 · %2$s</string>
+    <string name="scene_armed">演练已启用；输入均为手动合成事件</string>
+    <string name="scene_disarmed">演练停止；待执行动作已清空</string>
+    <string name="scene_reset">演练行程已重置；待执行动作已清空</string>
+    <string name="scene_queued">事件：%1$s；排队 %2$d 项</string>
+    <string name="scene_applied">本页预览动作：%1$s</string>
+    <string-array name="scene_triggers">
+        <item>车速达到阈值</item><item>挂入指定挡位</item><item>点火 / 通电 ON</item>
+        <item>蓝牙连接（合成）</item><item>WiFi 连接（合成）</item>
+    </string-array>
+    <string-array name="scene_actions">
+        <item>切换封面主题</item><item>切换歌词主题</item><item>打开本页预览</item><item>关闭本页预览</item>
+    </string-array>
+    <string-array name="scene_gears"><item>P</item><item>R</item><item>N</item><item>D</item><item>M</item></string-array>
+    <string-array name="scene_events">
+        <item>车速（合成）</item><item>P 挡（合成）</item><item>D 挡（合成）</item>
+        <item>R 挡（合成）</item><item>N 挡（合成）</item><item>M 挡（合成）</item>
+        <item>通电 ON（合成）</item><item>断电 OFF（合成）</item>
+        <item>蓝牙连接（合成）</item><item>WiFi 连接（合成）</item>
+    </string-array>
+</resources>

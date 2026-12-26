@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_recovery_summary">连接尝试 %1$d/%2$d · 已重试 %3$d 次 · 待重试 %4$d 毫秒 · 收到 %5$d 次回调/消息（未验证）</string>
+    <string name="app_name">仪表助手（测试）</string>
+    <string name="study_status">环抱内收主题 | 仅演示数据 | 实车输出未启用</string>
+    <string name="study_footer">原绘制恢复测试；非 OS N 固件、苹果 CarPlay 或行车仪表。</string>
+    <string name="cover">封面</string>
+    <string name="lyrics">歌词</string>
+    <string name="pause">暂停演示</string>
+    <string name="play">播放演示</string>
+    <string name="replay">重播演示</string>
+    <string name="media_reconnect">重新识别真实播放器</string>
+    <string name="netease_connect">连接网易云</string>
+    <string name="netease_disconnect">断开网易云</string>
+    <string name="netease_connecting">正在连接网易云公开媒体接口</string>
+    <string name="netease_connected">网易云只读联动；请在网易云控制播放</string>
+    <string name="netease_waiting">已连接网易云，请先在网易云播放歌曲</string>
+    <string name="netease_failed">网易云连接已断开或不可用，请打开网易云后重新连接</string>
+    <string name="media_session_unavailable">本机没有可用的媒体会话服务</string>
+    <string name="media_session_waiting">已就绪，请在 QQ音乐 / 网易云音乐 / 椒盐音乐 / 汽水音乐 中播放歌曲</string>
+    <string name="media_session_connected">只读媒体联动：%1$s</string>
+    <string name="media_access_required">需要通知使用权才能读取 QQ音乐 / 网易云音乐 / 椒盐音乐 / 汽水音乐 的歌曲信息</string>
+    <!-- 权限已开、却被系统拒绝：车机的媒体栈会把第三方监听器挡掉，这时再提示"去开权限"只会让人绕圈。 -->
+    <string name="media_access_refused">通知使用权已开启，但系统拒绝读取媒体会话（车机侧限制）</string>
+    <string name="media_access_button">授权读取媒体信息（QQ / 网易云 / 椒盐 / 汽水）</string>
+    <string name="media_access_service_label">仪表助手媒体读取</string>
+    <string name="media_access_opened">已打开通知使用权页面，请找到“仪表助手（测试）”并允许</string>
+    <string name="media_access_unavailable">车机没有可打开的通知使用权页面</string>
+    <string name="media_access_granted">媒体读取已授权</string>
+    <string name="media_access_toggle">音乐来源：%1$s</string>
+    <string name="offline">离线演示</string>
+    <string name="previous">上一首</string>
+    <string name="next">下一首</string>
+    <string name="media_pause">暂停音乐</string>
+    <string name="media_play">播放音乐</string>
+    <string name="media_status">演示车速/转速 | 实车输出未启用 | %1$s</string>
+    <string name="dual_screens">模拟双屏</string>
+    <string name="dual_header">环抱仪表助手 / 双屏模拟 / 仅限模拟器</string>
+    <string name="main_screen">中控模拟屏 / 音乐与主题控制</string>
+    <string name="secondary_screen">仪表模拟屏 / 私有虚拟显示屏</string>
+    <string name="cluster_waiting">等待模拟仪表画面</string>
+    <string name="cluster_watermark">模拟仪表 | 演示 96 km/h / 3400 RPM | 无车辆数据</string>
+    <string name="stop_simulation">关闭模拟仪表</string>
+    <string name="start_simulation">开启模拟仪表</string>
+    <string name="return_preview">返回单屏</string>
+    <string name="dual_footer">仅私有虚拟屏；未接入实车仪表、原车叠层权限，未验证 OS N 兼容性。</string>
+    <string name="preview_description">环抱内收主题预览；演示车速 96，演示转速 3400，未接入车辆。</string>
+    <string name="cluster_not_started">模拟仪表尚未启动</string>
+    <string name="cluster_output_locked">实车输出锁定；仅允许模拟器私有虚拟屏</string>
+    <string name="cluster_output_active">模拟仪表已开启：显示屏 %1$d / 1920×720</string>
+    <string name="cluster_output_failed">模拟仪表启动失败：%1$s</string>
+    <string name="cluster_output_stopped">模拟仪表已关闭；实车输出仍锁定</string>
+    <string name="traffic_demo">演示红绿灯</string>
+    <string name="traffic_hide">隐藏红绿灯</string>
+    <string name="traffic_show">显示红绿灯</string>
+    <string name="traffic_demo_description">红绿灯为本地模拟读秒，非真实路口。</string>
+    <string name="traffic_waiting_description">未接入导航，无真实红绿灯数据。</string>
+    <string name="navigation_demo">演示路况胶囊</string>
+    <string name="navigation_hide">隐藏路况胶囊</string>
+    <string name="navigation_show">显示路况胶囊</string>
+    <string name="navigation_demo_description">导航路况胶囊为固定演示路段，非真实导航。</string>
+    <string name="navigation_waiting_description">路况胶囊隐藏，未接入导航路段。</string>
+    <string name="car_info">车机信息</string>
+    <string name="car_info_heading">车机信息 / 只读兼容检查</string>
+    <string name="car_info_refresh">刷新信息</string>
+    <string name="car_info_back">返回仪表</string>
+    <string name="car_info_loading">正在检查本应用可见的显示屏、公开接口与权限…</string>
+    <string name="car_info_error">信息检查失败，请刷新重试；未执行车辆操作。</string>
+    <string name="car_info_device">当前设备：安卓 %1$s / 接口级别 %2$d\n制造商：%3$s / 型号：%4$s\n检查范围：本仪表助手（%5$s）</string>
+    <string name="car_info_displays">可见显示屏（不是物理角色确认）：</string>
+    <string name="car_info_display">显示屏 %1$d：%2$d×%3$d / 密度 %4$d / %5$.1f 赫兹\n演示屏标记：%6$s / 标志 %7$d / 角色未确认</string>
+    <string name="car_info_unavailable">不可读取或信息不完整，请用诊断助手补采。</string>
+    <string name="car_info_yes">是</string>
+    <string name="car_info_no">否</string>
+    <string name="car_info_granted">已授予（仍不代表接口可用）</string>
+    <string name="car_info_denied">未授予</string>
+    <string name="car_info_permissions">本应用权限（不继承诊断助手或其他应用的授权）：</string>
+    <string name="car_info_overlay">本应用悬浮窗允许：%1$s</string>
+    <string name="car_info_apis">公开接口类可见性（未创建对象、未调用车辆方法）：</string>
+    <string name="car_info_visible">类元信息可见；实时连接未验证</string>
+    <string name="car_info_invisible">本应用类加载器不可见；不等于车机不支持</string>
+    <string name="car_info_limit">当前限制：正式行车输出未启用；停车测试先独立激活 DIM，再显示到屏幕 2，常驻到手动停止或退后台。真实车速、转速、油耗和导航红绿灯尚未接入，缺失数据保持占位；实车位置和原车警告共存尚未验收。模拟双屏仍仅用于模拟器。</string>
+    <string name="car_info_reference">实车报告参考：安卓 9，可见 4 个显示对象，其中 3 个为 1920×1080、1 个为 1024×274。当前检查结果以本设备为准，不预设这些屏幕就是中控或仪表。</string>
+    <string name="projection_entry">停车投屏测试</string>
+    <string name="one_tap_title">投屏 · %1$s</string>
+    <string name="one_tap_title_xiaoba_dim">DIM 投屏</string>
+    <string name="one_tap_title_direct">官方直投</string>
+    <string name="one_tap_title_light">轻量 DIM</string>
+    <string name="one_tap_notice">仅投屏幕 2 · %1$s · 全幅 1920×720 · 只读车辆信号；失败会明确报告，不自动切换其他通道。诊断在本页完成，不返回配置子菜单。</string>
+    <string name="one_tap_notice_xiaoba_dim">DIM 完整通道，自己声明导航源并切仪表导航模式</string>
+    <string name="one_tap_notice_direct">标准 Presentation 直投，不调 DIM 激活链、不切仪表输入源</string>
+    <string name="one_tap_notice_light">DIM 轻量通道：启动只切投屏输入源；guard 走地图官方通道（switchNaviMode + 导航源 + DIM 官方协议）在仪表导航模式漂移时强制保留仪表画面，不受车机地图打开/退出影响</string>
+    <string name="one_tap_dim_diagnostic">DIM 诊断</string>
+    <string name="one_tap_simulation_heading">模拟投屏仪表（仅模拟器预览）</string>
+    <string name="one_tap_simulation_notice">按真实投屏配方等比渲染：屏幕 2 · 全幅不透明 · 环抱仪表 + 粗 M 刻线 · 刻度位置锁定 · 封面/歌词与导航卡位置即时同步。仅用于屏幕 2 不可用的模拟器查看投屏样式，不是真实投屏，也不会改投其他屏幕或伪造投屏成功；歌曲只读联动 QQ音乐 / 网易云音乐 / 椒盐音乐 / 汽水音乐，不启动本地测试播放器，无真实导航/媒体数据时保持等待态。</string>
+    <string name="one_tap_display_heading">画面控制（投屏中即时生效）</string>
+    <string name="one_tap_navigation_position">转向文字位置：X=%1$d / Y=%2$d（默认 698 / 250；红绿灯固定 450 / 188）</string>
+    <string name="one_tap_traffic_notice">红绿灯胶囊强制固定在 X=450 / Y=188，不随导航卡位置移动（位置设置只移动上方转向文字）；只显示真实导航上报的灯色与读秒，本地演示循环仅在场景预览页，不进入物理投屏。无导航数据时显示等待态，不生成虚拟读秒。</string>
+    <string name="one_tap_confirm_message">请确认车辆已安全停车、挂入 P 挡并能立即停止。确认后将通过 %1$s 把环抱仪表投屏到屏幕 2，常驻到手动停止或退后台。主题可能遮挡原车信息，警告区域兼容尚未验证。</string>
+    <string name="one_tap_confirm_xiaoba_dim">DIM 完整通道</string>
+    <string name="one_tap_confirm_direct">官方直投（标准 Presentation）</string>
+    <string name="one_tap_confirm_light">DIM 轻量通道（guard 走地图通道强制保留）</string>
+    <string name="projection_heading">停车投屏测试 / 主题与定位</string>
+    <string name="projection_notice">仅安全停车、P 挡时测试，投屏后常驻到手动停止或退后台。默认"经典直投"直接用标准 Presentation 显示到屏幕 2（此前实车照片证实可见）；也可选"官方 DIM 激活"先跑 DIM 官方激活链再显示。失败会明确报告，不会伪装成功。默认全幅封面：1920×720 窗口、x=0、y=40、不内收，这是 0.6.10 实车手动确认可见的配方；若改选"避让封面"则内容缩至 78% 并下移（多版实车均未确认可见）。任何几何都属初始校准，不代表原车安全区已确认。可勾选只读联调：有效订阅回调才显示参考车速 / 转速 / 油耗，单位未校准。收到移动或已知非 P 挡参考信号立即关闭，但缺信号不能证明已停车。导航只被动订阅原车公开 JSON 服务，不生成虚拟数字、不猜方向。若遮挡原车码数、挡位或警告，立即停止，禁止行车使用。</string>
+    <string name="projection_idle">尚未测试；没有自动选屏或输出。</string>
+    <string name="projection_refresh">刷新可见副屏</string>
+    <string name="projection_stop">立即停止测试</string>
+    <string name="projection_direct_screen2">直接投屏屏幕 2（固定，不降级）</string>
+    <string name="projection_screen2_unavailable">屏幕 2 当前不可用；不会改投其他屏幕。</string>
+    <string name="projection_no_display">未发现本应用可用的演示副屏；不能证明车机没有仪表屏。</string>
+    <string name="projection_target">测试显示屏 %1$d / %2$d×%3$d（角色未知）</string>
+    <string name="projection_confirm_title">确认车辆已安全停车</string>
+    <string name="projection_confirm_message">准备向显示屏 %1$d 提交下面选定的内容。投屏将常驻到手动停止或退后台。请确认安全停车、P 挡，并能立即停止；主题可能遮挡原车信息，警告区域兼容尚未验证。每次切换方式都需重新确认。</string>
+    <string name="projection_cancel">取消测试</string>
+    <string name="projection_confirm_start">已停车，开始测试</string>
+    <string name="projection_confirmation_required">未确认停车或页面已关闭，拒绝输出。</string>
+    <string name="projection_display_unavailable">所选副屏已消失、不是候选屏或不能访问；没有输出。</string>
+    <string name="projection_activating_dim">显示屏 %1$d：正在独立激活 DIM，激活完成前不会显示窗口。</string>
+    <string name="projection_submitted">显示屏 %1$d：DIM 激活调用完成，窗口已提交并常驻。请目视确认；窗口提交不等于实车仪表已经显示。</string>
+    <string name="projection_classic_submitted">显示屏 %1$d：经典直投已提交（复刻 0.6.4 成功路径，未切仪表导航模式、未走 DIM 激活链）。这是此前有实车照片证实的显示方式，请目视确认仪表是否可见；仍不能自动证明物理仪表已显示。</string>
+    <string name="projection_mode_heading">投屏通道（三条都只投屏幕 2）</string>
+    <string name="projection_mode_dim_light">DIM·轻量（启动只切投屏输入源；guard 按地图官方通道 reclaim 导航模式，强制保留仪表）</string>
+    <string name="projection_mode_official">DIM·完整（默认·自己声明导航源并切仪表导航模式，不依赖地图导航）</string>
+    <string name="projection_mode_classic">经典直投（只弹标准窗口，不切仪表输入源——实车看不到画面）</string>
+    <string name="projection_mode_classic_short">经典直投（不切仪表输入源）</string>
+    <string name="projection_mode_official_short">DIM·完整（默认）</string>
+    <string name="projection_mode_dim_light_short">DIM·轻量（guard 按地图通道强制保留）</string>
+    <string name="projection_confirm_channel">通道：%1$s</string>
+    <string name="projection_mode_notice">完整 DIM（默认）：声明导航源、启动导航源并 switchNaviMode(FULL)，由助手自己把仪表切到导航/投屏态，不靠原车高德先投屏；守卫每 0.8 秒重夺展示源，并在地图结束导航把模式切回 OFF 后自动恢复导航模式与导航源。轻量 DIM：启动只调 setPresentationToDimSwitch，不声明导航源、不改导航模式；guard 每 0.8 秒重夺展示源，发现仪表导航模式不是 FULL（地图退出或没开导航）时按地图同一官方通道 reclaim 导航模式/导航源并重发官方协议，强制保留仪表画面，地图正在导航时不打扰地图。经典直投：只弹标准 Presentation，物理仪表仍是原厂画面。三条均由驾驶员点击按钮直接启动、不再弹停车确认框（驾驶员仍须自行确认安全停车与 P 挡），都只投屏幕 2、不写车辆信号、不借系统签名。地图退出导致的窗口关闭/Display 2 暂时消失会自动重建窗口并重新接管（手动停止除外）。</string>
+    <string name="projection_guard_notice">投屏常驻守卫已开启：每 0.8 秒重申一次仪表展示源归属；三条通道都会检查仪表导航模式，发现不是 FULL（地图结束导航切回 OFF 或没开导航）时按地图官方通道自动恢复为 FULL 并重发导航源状态与官方协议，使地图打开/退出都不影响仪表画面。只查询/恢复本助手投屏所需状态，不写车辆信号。停止投屏后守卫自动解除并恢复原导航模式。</string>
+    <string name="projection_submitted_simulator">显示屏 %1$d：模拟器窗口已提交并常驻；未执行真实 OEM DIM，不能证明实车可独立投屏。</string>
+    <string name="projection_dim_failed">显示屏 %1$d：DIM 激活失败，未显示窗口。%2$s</string>
+    <string name="projection_recovering">显示屏 %1$d：投屏窗口被系统/地图释放，正在自动重建并重新接管仪表（手动停止前保持会话）。</string>
+    <string name="projection_recovered">显示屏 %1$d：投屏窗口已自动重建，已重新申请仪表展示源与导航模式。</string>
+    <string name="projection_failed">显示屏 %1$d：窗口提交失败 [%2$s] %3$s。请拍下此错误，不修改工程设置或绕过权限。</string>
+    <string name="projection_stopped">投屏窗口已关闭，并已尝试关闭 DIM presentation 开关。</string>
+    <string name="projection_keepalive_channel">仪表投屏常驻</string>
+    <string name="projection_keepalive_channel_desc">切到后台仍保持仪表投屏显示</string>
+    <string name="projection_keepalive_title">仪表投屏运行中</string>
+    <string name="projection_keepalive_text">切后台后投屏仍显示，点此返回控制页</string>
+    <string name="projection_quick_screen2">快速诊断并投屏屏幕 2</string>
+    <string name="projection_quick_confirm_title">快速测试确认</string>
+    <string name="projection_quick_confirm_message">一次确认将依次测试 OEM DIM 连接、等待 onConnected 并自动投屏到屏幕 2。失败时停留在本页并常驻显示阶段码；请保持 P 挡安全停车，并能立即停止。</string>
+    <string name="projection_quick_waiting">快速测试：正在加载 OEM DIM 并等待连接回调，最多 8 秒…</string>
+    <string name="projection_quick_stage">快速测试：%1$s</string>
+    <string name="projection_quick_connected">DIM 已回调 onConnected，正在自动提交屏幕 2…</string>
+    <string name="projection_quick_failed">快速测试失败：%1$s\n阶段：%2$s\n详情：%3$s\n\n报告已自动保存，可点击“分享诊断”直接发送文字。</string>
+    <string name="projection_quick_saved">快速诊断报告：%1$s</string>
+    <string name="projection_quick_save_failed">快速诊断报告已记录，但自动文件保存失败；可点击“分享诊断”发送文字。</string>
+    <string name="projection_quick_share">分享诊断</string>
+    <string name="projection_quick_share_chooser">发送快速诊断报告</string>
+    <string name="projection_quick_share_subject">仪表助手快速诊断报告</string>
+    <string name="projection_quick_share_empty">还没有可分享的快速诊断结果。</string>
+    <string name="projection_quick_share_unavailable">车机没有可接收文字的分享应用；报告仍已保存到应用目录。</string>
+    <string name="projection_card_position">停车定位测试 / 无车辆数据\n显示屏 %1$d / X=%2$d Y=%3$d / 范围高 %4$d\n常驻到手动停止；非行车仪表</string>
+    <string name="projection_position_idle">选屏后可调整位置；坐标按像素，不按屏幕密度。投屏常驻到手动停止或退后台。</string>
+    <string name="projection_position">窗口像素 X=%1$d Y=%2$d / %3$d×%4$d / 范围高 %5$d；点击可见 / 裁切记录并停止。</string>
+    <string name="projection_top">上方定位</string>
+    <string name="projection_upper720">试验上部 720</string>
+    <string name="projection_full_center">全屏居中（仅定位卡）</string>
+    <string name="projection_left">左移 40</string>
+    <string name="projection_up">上移 40</string>
+    <string name="projection_down">下移 40</string>
+    <string name="projection_right">右移 40</string>
+    <string name="projection_visible">内容完整可见</string>
+    <string name="projection_clipped">仍裁切 / 被覆盖</string>
+    <string name="projection_joint">去联合检查</string>
+    <string name="parked_theme_description">停车主题联调，不显示演示读数；车辆参考单位尚未校准，不能作为行车仪表。</string>
+    <string name="projection_reference_toggle">接入原车只读数据（停车联调，参考单位未校准）</string>
+    <string name="projection_protocol_toggle">试通官方仪表通道（会切换仪表导航模式，仅停车时勾选）</string>
+    <string name="projection_protocol_confirm_warning">已勾选"试通官方仪表通道"：本次会真实调用 setNaviMode 并向仪表发送消息，仪表显示可能变化。请确认 P 挡安全停车、随时可停止；不会写车辆信号、不会借用系统签名。</string>
+    <string name="projection_hud_mode_toggle">破边界：写仪表/HUD 显示模式（绑定 oneOS 服务写显示状态，仅停车勾选）</string>
+    <string name="projection_hud_mode_running">正在探测车机真实 NaviAPI 并调用 switchDimNaviMode；不可用时回退 raw Binder 端点…</string>
+    <string name="projection_hud_mode_accepted">已向仪表端点提交显示模式 %1$s，mode=%2$d。未抛异常不等于仪表画面已改变，必须目视确认；报告见 oneos_hud_mode。</string>
+    <string name="projection_hud_mode_failed">写仪表显示模式失败：%1$s（服务未暴露或拒绝第三方调用，详见报告）</string>
+    <string name="projection_hud_mode_no_target">已枚举 oneOS 服务表，但没有端点命中 HUD/仪表；完整服务列表在报告 oneos_hud_mode.service_map。</string>
+    <string name="projection_reference_status">车辆接口：%1$s / %2$s\n导航订阅：%3$s / %4$s\n无回调或过期保持占位；不是实车验收通过。</string>
+    <string name="projection_signal_status">车速：%1$s；转速：%2$s；参考挡位：%3$s\n%4$s</string>
+    <string name="projection_parking_contradicted">参考回调显示移动或非 P 挡，已关闭停车测试。信号仍未校准，不能作为行车仪表；请保持安全停车。</string>
+    <string name="projection_overlay_authorize">打开本应用悬浮窗授权（返回后手动测试）</string>
+    <string name="projection_overlay_denied">悬浮窗需本应用的系统授权，且仅用于主题预览；未输出，不自动降级。</string>
+    <string name="projection_overlay_settings_unavailable">车机没有可打开的悬浮窗授权页，请用标准窗口测试，不绕过授权。</string>
+    <string name="projection_upright_fix">锁定屏幕正向（重装后屏幕上下颠倒时点这里）</string>
+    <string name="projection_upright_done">已锁定：自动旋转关闭，方向为正向 0°。</string>
+    <string name="projection_upright_grant">需要"修改系统设置"授权才能锁定方向，请在打开的页面里允许本应用。</string>
+    <string name="projection_upright_unavailable">车机没有可打开的系统设置授权页，请用 adb 执行：settings put system user_rotation 0。</string>
+    <string-array name="projection_content_modes">
+        <item>定位卡（600×140）</item>
+        <item>封面主题（960×360）</item>
+        <item>封面主题（1440×540）</item>
+        <item>歌词主题（1440×540；播放器有歌词才显示）</item>
+        <item>全幅封面（1920×720，仪表已验证配方 y=40）</item>
+        <item>全幅歌词（1920×720，仪表已验证配方 y=40；有歌词才显示；默认）</item>
+        <item>避让封面（缩小下移、柔边虚化；实车未见显示记录）</item>
+        <item>避让歌词（缩小下移；有歌词才显示）</item>
+        <item>居中收窄（88%，保留两侧仪表；窗口不变）</item>
+    </string-array>
+    <string name="projection_content_heading">内容模式（封面 / 歌词；投屏后可随时切换，不用重投）</string>
+    <string name="projection_lyrics_to_cover">切到封面（当前显示歌词）</string>
+    <string name="projection_lyrics_to_lyrics">切到歌词（当前显示封面）</string>
+    <string name="projection_lyrics_live_lyrics">已切到歌词：同一个窗口重绘，没有重新投屏，也没有再占导航源。</string>
+    <string name="projection_lyrics_live_cover">已切到封面：同一个窗口重绘，没有重新投屏，也没有再占导航源。</string>
+    <string name="projection_lyrics_selection_only">当前没有投屏：只改了内容模式，下次投屏按这个生效。</string>
+    <string name="projection_media_diagnostics_button">媒体源诊断（为什么 QQ 音乐 / 椒盐音乐 连不上）</string>
+    <string name="projection_media_diagnostics">媒体诊断：通知使用权=%1$s / 已选中=%2$s / 最近失败=%3$s</string>
+    <string name="projection_media_diagnostics_empty">系统没有给出任何第三方媒体会话：播放器没有注册会话，或车机不允许本应用读取。</string>
+    <string name="projection_spectrum_permission">开启音频律动（真实音乐频谱）</string>
+    <string name="projection_spectrum_permission_granted">音频律动已开启：频谱跟随车机正在播放的音乐。</string>
+    <string name="projection_spectrum_permission_denied">未授权录音，频谱只显示静止低柱；可点此按钮授权，或 adb shell pm grant dev.instrument.embracestudy android.permission.RECORD_AUDIO</string>
+    <string name="projection_spectrum_requesting">已发出录音授权请求：允许后频谱会跟随正在播放的音乐。</string>
+    <!-- Parked shell layout: the stock cluster keeps drawing its own rings under our window. -->
+    <string-array name="projection_gauge_modes">
+        <item>中间带（只画中间虚化段，两侧原车刻度/码数不碰；刻度和数字全隐藏）</item>
+        <item>外侧刻度（自绘刻度贴最外缘、转速数字贴内侧；默认）</item>
+        <item>经典刻度（自绘弧+自绘数字，会与原车数字重叠）</item>
+        <item>不画刻度（只用原车仪表，只留中间卡片）</item>
+    </string-array>
+    <string name="projection_gauge_mode_heading">刻度布局（原车仪表仍在，先让位再谈好看）</string>
+    <string name="projection_tune_heading">刻度微调（改完看仪表，满意后告诉我，我按这组值固化）</string>
+    <string name="projection_tune_dx">左右</string>
+    <string name="projection_tune_dy">上下</string>
+    <string name="projection_tune_span">高度</string>
+    <string name="projection_tune_depth">弧度</string>
+    <string name="projection_tune_size">字号</string>
+    <string name="projection_tune_reset">恢复原始刻度</string>
+    <string name="projection_tune_summary">当前微调：左右 %1$.0f / 上下 %2$.0f / 高度 %3$.0f / 弧度 %4$.0f / 字号 %5$.0f</string>
+    <string name="projection_experiment_notice">实验模式：连续试 4 条通道（轻量 DIM 冷 / 轻量 DIM 热 / 完整 DIM / 经典直投），每条约 5 秒，自动记录屏幕 2 状态、窗口 surface、DIM 调用链、导航源是否被占用。全程需 P 挡停车，离开此页立即中止。结果写入应用外部目录 experiments/，零目视也能判定。</string>
+    <string name="projection_experiment_button">跑一遍通道矩阵（自动采集 4 组，无需截图）</string>
+    <string name="projection_experiment_running">实验 %1$d/%2$d：%3$s …（请勿离开此页）</string>
+    <string name="projection_experiment_done">实验完成：%1$d 组。结果目录：%2$s\n用 scripts/experiment.ps1 一并抓屏幕 2 截图。</string>
+    <string name="projection_experiment_aborted">实验中止：%1$s</string>
+    <string name="projection_experiment_no_display">屏幕 2 不可用，实验未开始（先确认仪表副屏已就绪）。</string>
+    <string-array name="projection_window_routes">        <item>标准副屏窗口（优先）</item>
+        <item>已授权悬浮窗（仅主题）</item>
+    </string-array>
+    <string name="data_entry">数据连接测试（车速 / 转速 / 红绿灯）</string>
+    <string name="data_heading">数据连接测试 / 0.6.16 / 非行车仪表</string>
+    <string name="data_notice">仅安全停车时测试，每次最多 30 秒；退出或退后台停止。联合检查观察公开车辆回调、缓存、候选广播，并被动订阅原车高德 JSON 服务；自动备份过程和投屏记录。不写车辆、不发送导航指令、不记录目的地或坐标。接口返回与单位尚未实车核验。先启动原车导航，再回来检查。</string>
+    <string name="data_idle">未开始；不会自动采集或投屏。</string>
+    <string name="data_empty">暂无本次测试结果。</string>
+    <string name="data_vehicle">车速 / 转速只读测试</string>
+    <string name="data_navigation">导航 / 红绿灯消息测试</string>
+    <string name="data_stop">立即停止</string>
+    <string name="data_copy">复制测试结果</string>
+    <string name="data_back">返回</string>
+    <string name="data_confirm_title">确认安全停车，只读测试</string>
+    <string name="data_vehicle_confirm">将创建公开 ECARX 对象，对车速、仪表车速、转速、挡位、点火、三项油耗、油量和续航共十个候选字段订阅并读取缓存；字段缺失或权限拒绝会分别记录。最多 30 秒，结束尝试公开注销监听。不写车辆、不投屏、不提权。请保持 P 挡安全停车，不加速、不踩油门。</string>
+    <string name="data_nav_confirm">将被动订阅原车高德公开 JSON 服务，同时监听候选广播，最多 30 秒。AIDL 回调校验服务 UID，广播仍视为不可信。不发送 request，不采集目的地或坐标。若原车没有回调，报告记录缺口；收到数据不等于实车验收。退出即注销。</string>
+    <string name="data_nav_aidl_result">原车导航公开 AIDL 订阅结果（不等于实车验收；已主动发订阅请求）：</string>
+    <string name="data_vehicle_waiting">正在尝试公开传感器读取，30 秒内自动停止；不是已连接成功。</string>
+    <string name="data_nav_waiting">等待导航消息；尚未连接真实红绿灯。没有消息也可能需要 AIDL。</string>
+    <string name="data_vehicle_result">接口阶段：%1$s\n错误代码：%2$s</string>
+    <string name="data_raw">原始返回值：%1$s\n支持状态原文：%2$s</string>
+    <string name="data_vehicle_unverified">原始 0 不代表已确认车速或转速为 0；缓存读取不提供原车时间戳。参考 ISensor 分支把车速乘 3.6，转速直接使用，但本车单位尚未核验。本页不做单位换算，也不替换主题中的演示读数。permission_denied=访问被拒绝；api_not_visible=接口类不可见；field_not_available=当前接口没有该字段。</string>
+    <string name="data_nav_result">观察到 %1$d 条候选消息；以下仅为白名单数字字段，发送方和含义尚未核验，未接入正式红绿灯读秒。</string>
+    <string name="data_nav_failed">候选广播监听失败；未绑定 AIDL 或私有导航服务。</string>
+    <string name="data_read_error">本次读取异常；请拍下结果，不修改工程设置或绕过权限。</string>
+    <string name="data_stopped">已停止本应用采样 / 监听；下方若有结果为历史观察，不是实时数据。SDK 内部连接释放能力尚未确认。</string>
+    <string name="data_copied">已复制脱敏测试结果；可回传文本或拍下页面。复制不改变 30 秒时限。</string>
+    <string name="data_copy_failed">复制失败，请拍下测试页面。</string>
+    <string name="data_joint">一键联合检查（30 秒后自动保存）</string>
+    <string name="data_dim">DIM 独立连接诊断（8 秒，不投屏）</string>
+    <string name="data_dim_confirm">将只测试本应用能否独立创建 OEM DimInteraction、注册连接监听、等待 onConnected，并加载菜单与导航回调。不会创建 Presentation、不会切换导航模式。最多等待 8 秒；请保持 P 挡安全停车。结果会记录每一步真实返回值和异常。</string>
+    <string name="data_dim_waiting">正在独立连接 OEM DIM；不会显示仪表窗口。最多等待 8 秒，结果会自动保存。</string>
+    <string name="data_dim_result">DIM 连接诊断：%1$s\n阶段：%2$s\n详情：%3$s\n\n%4$s</string>
+    <string name="data_dim_saved">DIM 诊断结果已自动保存；请导出整包报告，不需要再开着页面等待。</string>
+    <string name="data_joint_confirm">已安全停车后，同时测试车速 / 转速公开订阅和导航消息，30 秒后停止并自动保存。先让原车导航正常运行，再回本页；不要求移动汽车或踩油门。报告包括本次过程、候选服务版本和投屏坐标，不等于全部接口可用。红绿灯若当前没有真实路口数据，只记录缺口，不生成虚拟读秒。</string>
+    <string name="data_no_session_or_save_failed">没有可保存的检查记录，或保存失败。先做一键联合检查；已有备份不会被空报告覆盖，也可点读取上次报告。</string>
+    <string name="data_saved_summary">已停止采样并保存整包报告（历史观察，不是实时仪表）：\n%1$s\n排查缺项 / 未验证项：%2$d。请连同检查助手报告及仪表照片回传；单位、时效、实车位置及警告共存尚未验证。\n报告号：%3$s</string>
+    <string name="data_callback">订阅状态：%1$s\n回调观察（原始值 / 本地接收时间）：%2$s</string>
+    <string name="data_save">保存整包到应用目录</string>
+    <string name="data_export">导出整包报告</string>
+    <string name="data_reload">读取上次报告</string>
+    <string name="data_saved">已停止采样并保存整包报告（历史观察，不是实时仪表）：\n%1$s\n请连同检查助手报告回传。</string>
+    <string name="data_save_failed">保存 / 读取未完成；可重试保存、导出或复制。若没有文件，请回传页面照片；不要把空文件当成功。</string>
+    <string name="data_history">已读取上次备份，仅历史报告；不会重新订阅或投屏。</string>
+    <string name="data_exported">整包已写入且读回校验通过；请回传 assistant-session.json。</string>
+    <string name="data_export_unverified">整包已写入，但系统不允许读回；请检查大小或使用应用目录备份。</string>
+    <string name="projection_navigation_position_heading">转向文字位置（红绿灯固定 450 / 188）</string>
+    <string name="projection_navigation_position_notice">只移动转向提示文字；红绿灯胶囊强制固定在确认位置 X=450 / Y=188，不随此设置移动；不移动表盘。默认 698 / 250 时文字位于红绿灯上方。自动保存，下次手动投屏生效；正在投屏时立即更新。范围限制只防裁切，不代表原车警告安全区；如有遮挡立即停止。</string>
+    <string name="projection_navigation_position">已保存：X=%1$d / Y=%2$d（默认 698 / 250）</string>
+    <string name="projection_navigation_x">水平位置 X</string>
+    <string name="projection_navigation_y">垂直位置 Y</string>
+    <string name="projection_navigation_left">文字左移 20</string>
+    <string name="projection_navigation_up">文字上移 20</string>
+    <string name="projection_navigation_down">文字下移 20</string>
+    <string name="projection_navigation_right">文字右移 20</string>
+    <string name="projection_navigation_reset">恢复文字默认位置</string>
+    <string name="projection_switch_heading">仪表切屏</string>
+    <string name="projection_content_quick_heading">投屏内容</string>
+    <string name="projection_switch_notice">切屏 = 在「仪表态」（环抱投屏占用仪表，guard 强制保留，防止高德抢回）与「默认态」（关闭投屏，仪表恢复原厂/高德画面）之间切换。选择会被记住；勾选「启动自动恢复」后，打开本页会自动回到上次的仪表态。</string>
+    <string name="projection_switch_to_default">切回默认态（把仪表还给高德）</string>
+    <string name="projection_switch_to_instrument">切到仪表态（投屏并强制保留）</string>
+    <string name="projection_switch_state_instrument">当前：仪表态（环抱占用仪表，guard 保留中）</string>
+    <string name="projection_switch_state_default">当前：默认态（仪表未占用，高德/原厂画面正常）</string>
+    <string name="projection_switch_default_restore">启动时自动恢复仪表态</string>
+    <string name="projection_switch_guard_toggle">强制保留仪表（guard 周期抢回，防止高德切掉）</string>
+    <string name="projection_switch_opaque_toggle">实画面投屏（始终不透明，不可关闭）</string>
+    <string name="projection_switch_opaque_notice">投屏窗口始终以不透明实画面显示：导航照常在后台跑，但不再从仪表屏透出来，仪表只显示主题画面。窗口不可切换为半透明。</string>
+    <string name="projection_switch_auto_restore_on">已自动恢复仪表态（默认选择生效）</string>
+</resources>

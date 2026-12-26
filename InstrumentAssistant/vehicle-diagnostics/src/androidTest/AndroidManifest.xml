@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Fault injection exists in the emulator test APK only, never the delivered app. -->
+        <provider
+            android:name="dev.instrument.diagnostics.ExportTestProvider"
+            android:authorities="dev.instrument.diagnostics.test.documents"
+            android:exported="true" />
+    </application>
+</manifest>

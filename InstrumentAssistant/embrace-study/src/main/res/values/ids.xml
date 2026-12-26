@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="study_status_text" />
+    <item type="id" name="one_tap_status" />
+    <item type="id" name="one_tap_simulation_preview" />
+    <item type="id" name="one_tap_stop" />
+    <item type="id" name="one_tap_dim_diagnostic" />
+    <item type="id" name="one_tap_lyrics_toggle" />
+    <item type="id" name="one_tap_navigation_position" />
+    <item type="id" name="navigation_position_x" />
+    <item type="id" name="navigation_position_y" />
+    <item type="id" name="navigation_position_left" />
+    <item type="id" name="navigation_position_up" />
+    <item type="id" name="navigation_position_down" />
+    <item type="id" name="navigation_position_right" />
+    <item type="id" name="navigation_position_reset" />
+    <item type="id" name="projection_mode_classic" />
+    <item type="id" name="projection_experiment" />
+    <item type="id" name="projection_mode_dim_light" />
+    <item type="id" name="projection_mode_official" />
+    <item type="id" name="projection_reference_toggle" />
+    <item type="id" name="projection_upright_fix" />
+    <item type="id" name="projection_hud_mode_toggle" />
+    <item type="id" name="projection_media_access" />
+    <item type="id" name="projection_gauge_mode" />
+    <item type="id" name="projection_content_mode" />
+    <item type="id" name="projection_lyrics_toggle" />
+    <item type="id" name="projection_lyrics_quick" />
+    <item type="id" name="projection_media_diagnostics" />
+    <item type="id" name="projection_spectrum_permission" />
+    <item type="id" name="projection_screen_toggle" />
+    <item type="id" name="projection_guard_toggle" />
+    <item type="id" name="projection_opaque_toggle" />
+    <item type="id" name="projection_auto_restore_toggle" />
+</resources>

@@ -1,0 +1,14 @@
+allprojects {
+    afterEvaluate { project ->
+        if (project.path == ":embrace-study") {
+            tasks.configureEach { task ->
+                if (task.name == "testDebugUnitTest") {
+                    task.doFirst {
+                        println("TEST_CLASSES_DIRS=" + task.testClassesDirs.files.join(java.io.File.pathSeparator))
+                        println("TEST_CLASSPATH=" + task.classpath.asPath)
+                    }
+                }
+            }
+        }
+    }
+}
