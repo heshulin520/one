@@ -1,0 +1,617 @@
+package dev.instrument.recovered;
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.view.animation.PathInterpolator;
+import java.util.Arrays;
+
+/**
+ * Generated with selected original drawing methods, not the original class.
+ * Only non-compact cover and plain LRC modes are reconstructed here.
+ */
+public final class EmbraceCenter implements EmbracePainter.CenterLayer {
+    private final Paint f12 = new Paint(1);
+    private final Paint fu = new Paint(129);
+    private final Paint f2c = new Paint(3);
+    private final Path f13 = new Path();
+    private final RectF f27 = new RectF();
+    private final Typeface fw = Typeface.create(Typeface.DEFAULT, Typeface.BOLD);
+    private final Typeface fx = Typeface.DEFAULT;
+    private final PathInterpolator easing = new PathInterpolator(.2f, .8f, .2f, 1);
+    private final float centerWidth;
+    /**
+     * One shared centre stage for both cover and lyrics modes. The header (thumbnail + title +
+     * artist) is drawn at a fixed spot in either mode; only this box swaps its content, so the
+     * skeleton never jumps when the user toggles. Cover art and the five lyric rows are both
+     * bounded by this exact rectangle (1920x720 design space).
+     *
+     * <p>0.6.79: the whole centre block (header + stage + spectrum + playback bar) is lifted 68
+     * design px, the traffic-light capsule height (64 card + 2x2 rim). The top traffic-light
+     * banner that used to push the artwork down now lives in the left column, so the freed top
+     * band is reclaimed. All internal gaps stay exactly as before.
+     *
+     * <p>0.6.88: cover and lyrics grow a little (320 -> 340 px square, lyric type 44 -> 48 px),
+     * anchored at the TOP edge. {@link #STAGE_TOP} stays at 172 exactly as 0.6.79 left it, so the
+     * factory P/R/N/D gear row at the top of the cluster (ends around design y=55, header starts
+     * at 66) can never be covered by the enlarged content. The extra 20 px extend downward only;
+     * the spectrum and playback bar move down by the same amount to keep their gaps unchanged.
+     */
+    static final float CONTENT_LIFT = 68f;
+    /** Bottom of the factory P/R/N/D gear row; no centre content is allowed above the header. */
+    static final float GEAR_ROW_SAFE_Y = 55f;
+    private static final float STAGE_CX = 960f, STAGE_TOP = 172f, STAGE_BOTTOM = 512f;
+    private static final float STAGE_CY = (STAGE_TOP + STAGE_BOTTOM) / 2f;
+    private static final float STAGE_HALF = (STAGE_BOTTOM - STAGE_TOP) / 2f;
+    /** Header block: thumbnail 88px, title baseline, artist baseline (all lifted with the stage). */
+    private static final float HEADER_TOP = 134f - CONTENT_LIFT, TITLE_BASELINE = 170f - CONTENT_LIFT,
+            ARTIST_BASELINE = 210f - CONTENT_LIFT;
+    /** Test seams for the top-boundary contract: centre content must never reach the gear row. */
+    public static float gearRowSafeY() { return GEAR_ROW_SAFE_Y; }
+    public static float headerTop() { return HEADER_TOP; }
+    public static float stageTop() { return STAGE_TOP; }
+    public static float stageBottom() { return STAGE_BOTTOM; }
+
+    /**
+     * Standalone scrolling lyric strip, moved out of the cover plate into the band between the
+     * cover stage (ends at 512) and the spectrum (starts at MusicSpectrum.TOP = 567). v0.6.164
+     * dropped the translucent capsule plate; v0.6.165 shows two rows (current + next line, 16 px
+     * type, 18 px row pitch) bare at y 524..560, inside the chamfered frame's bottom arms and
+     * 4 px above the spectrum, without covering the artwork or frame. v0.6.169 driver asked for
+     * larger lyrics: 18 px type / 22 px row pitch in the same 46 px band y 514..560 (still below
+     * stage bottom 512 and 4 px clear of MusicSpectrum.TOP 564). v0.6.177: driver asked for a bolder,
+     * larger strip matching the song title (34 px BOLD, same as drawHeader's title). Two 34 px rows
+     * cannot fit in the 46 px gap without covering the cover plate or the spectrum, so the strip now
+     * shows the current line alone at 34 px BOLD, centred in y 514..560 with the same marquee and
+     * roll transition; all stage / spectrum / tick geometry stays untouched. v0.6.179 adds a
+     * colour karaoke highlight: the sung portion (driven by the real LRC line progress {@code fb})
+     * rolls from left to right in the cover's own hue with a soft leading edge, while the unsung
+     * portion stays white (v0.6.180: highlight hue follows {@link #setAccent}, falling back to
+     * blue only for achromatic covers). Never invents progress when no timed lyrics exist.
+     * v0.6.187: driver asked for two scrolling rows while keeping the 34 px BOLD title-matched
+     * type — the band grows to 70 px (y514..584) for the current line plus the upcoming line at
+     * 35 px row pitch (a clean 2 px gap between the two bold rows), and the spectrum band is
+     * trimmed to 22 px (588..610) with the playback bar unchanged. Both rows marquee horizontally
+     * on long lines, the whole pair rolls up 35 px in 240 ms on line advance, and the karaoke
+     * sweep stays strictly on the current (upper) row.
+     */
+    static final float LYRIC_STRIP_LEFT = 820f, LYRIC_STRIP_RIGHT = 1100f;
+    static final float LYRIC_STRIP_TOP = 514f, LYRIC_STRIP_HEIGHT = 70f;
+    static final float COVER_LYRIC_ROW_PITCH = 35f;
+    /** Karaoke-style colour sweep over the current cover lyric line (v0.6.179). */
+    static final int COVER_LYRIC_BASE = 0xfff6f6f6, COVER_LYRIC_HIGHLIGHT = 0xff4da3ff;
+    static final float COVER_LYRIC_EDGE = 18f;
+    public static float lyricStripLeft() { return LYRIC_STRIP_LEFT; }
+    public static float lyricStripRight() { return LYRIC_STRIP_RIGHT; }
+    public static float lyricStripTop() { return LYRIC_STRIP_TOP; }
+    public static float lyricStripBottom() { return LYRIC_STRIP_TOP + LYRIC_STRIP_HEIGHT; }
+
+    private final RectF snapshotBounds = new RectF(478, 0, 1442, 720);
+    private final Paint snapshotPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
+    private Bitmap snapshot;
+    private long transitionStarted;
+    private float previousBackgroundAlpha;
+    private boolean drawn;
+    private Bitmap f1u, f1w;
+    private long f1y, f36, fc, lastFrame, scrollStarted;
+    private String f32 = "", f34 = "", fd, scrollingLine = "";
+    private float f1c, f1d, f1e, f1f, f1h, f1j, f1l, fk;
+    private float fb, targetProgress, ff, fg;
+    private boolean fe, fv, lyricsRequested;
+    private int lineIndex = Integer.MIN_VALUE;
+    private final String[] f38 = new String[5];
+    /** Scrolling two-line lyric strip under the cover plate (cover mode only). */
+    private String coverLyricLine = "", coverLyricNextLine = "", coverLyricOldLine = "";
+    private long coverLyricSince;
+    /** Cover-derived accent set by EmbracePainter each frame (v0.6.180). */
+    private int coverAccent = COVER_LYRIC_HIGHLIGHT;
+
+    public EmbraceCenter(EmbraceGeometry geometry) {
+        if (geometry == null || geometry == EmbraceGeometry.COMPACT) {
+            throw new IllegalArgumentException("Only non-compact recovered center layouts are available");
+        }
+        centerWidth = geometry == EmbraceGeometry.INSET ? 580 : 700;
+        fu.setTypeface(fw);
+        fu.setTextAlign(Paint.Align.CENTER);
+        fu.setLinearText(true);
+    }
+
+    /** Keeps the karaoke sweep in the same hue family as the current song's cover artwork. */
+    @Override public void setAccent(int accent) { coverAccent = accent; }
+
+    /** Vivid, legible highlight sharing the cover accent's exact hue; neutral covers keep blue. */
+    public int coverHighlightColor() {
+        float[] hsv = new float[3];
+        Color.RGBToHSV((coverAccent >> 16) & 255, (coverAccent >> 8) & 255,
+                coverAccent & 255, hsv);
+        return hsv[1] < .18f
+                ? COVER_LYRIC_HIGHLIGHT
+                : Color.HSVToColor(new float[] {hsv[0], .72f, 1f});
+    }
+
+    public void setCover(Bitmap cover, long now) {
+        f1w = f1u;
+        f1u = cover;
+        f1y = now;
+    }
+
+    public void setSong(String title, String artist, long now) {
+        title = title == null ? "" : title;
+        artist = artist == null ? "" : artist;
+        if (title.equals(f32) && artist.equals(f34)) return;
+        Arrays.fill(f38, null);
+        lineIndex = Integer.MIN_VALUE;
+        fb = targetProgress = fg = ff = 0;
+        fe = false;
+        fd = null;
+        scrollingLine = "";
+        coverLyricLine = "";
+        coverLyricNextLine = "";
+        coverLyricOldLine = "";
+        coverLyricSince = 0;
+        f32 = title;
+        f34 = artist;
+        f36 = now;
+    }
+
+    public void setLyricsRequested(boolean enabled) {
+        clearSnapshot();
+        coverLyricLine = "";
+        coverLyricNextLine = "";
+        coverLyricOldLine = "";
+        coverLyricSince = 0;
+        lyricsRequested = enabled;
+    }
+
+    public void transitionLyrics(boolean enabled, long now, float entranceProgress, float scale) {
+        if (enabled == lyricsRequested) return;
+        if (!Float.isFinite(scale) || scale <= 0) {
+            throw new IllegalArgumentException("Snapshot scale must be finite and positive");
+        }
+        if (drawn) {
+            Bitmap next = null;
+            float oldAlpha = backgroundAlpha(now);
+            try {
+                next = Bitmap.createBitmap(Math.max(1, (int) Math.ceil(snapshotBounds.width() * scale)),
+                        Math.max(1, (int) Math.ceil(720 * scale)), Bitmap.Config.ARGB_8888);
+                Canvas capture = new Canvas(next);
+                capture.scale(scale, scale);
+                capture.translate(-snapshotBounds.left, 0);
+                // Capture the current blend too, so rapid toggles do not jump to an obsolete mode.
+                draw(capture, now, entranceProgress);
+                clearSnapshot();
+                snapshot = next;
+                next = null;
+                previousBackgroundAlpha = oldAlpha;
+                transitionStarted = now;
+            } catch (OutOfMemoryError | RuntimeException failure) {
+                clearSnapshot();
+            } finally {
+                if (next != null) next.recycle();
+            }
+        }
+        lyricsRequested = enabled;
+    }
+
+    public float transitionProgress(long now) {
+        return snapshot == null ? 1 : EmbraceGeometry.reveal((now - transitionStarted) / 280f, 0, 1);
+    }
+
+    public boolean isTransitioning() { return snapshot != null; }
+
+    @Override
+    public float backgroundAlpha(long now) {
+        float target = isLyrics() ? 122 : 87;
+        float mix = transitionProgress(now);
+        return snapshot == null ? target : (target - previousBackgroundAlpha) * mix + previousBackgroundAlpha;
+    }
+
+    private void clearSnapshot() {
+        if (snapshot != null) {
+            snapshot.recycle();
+            snapshot = null;
+        }
+    }
+
+    public void dispose() { clearSnapshot(); }
+
+    public void setLyrics(String[] fiveLines, float progress, int index, long now) {
+        if (fiveLines == null || fiveLines.length != 5 || !Float.isFinite(progress)) {
+            throw new IllegalArgumentException("Expected five lyric lines and finite progress");
+        }
+        String oldFirst = f38[0];
+        System.arraycopy(fiveLines, 0, f38, 0, 5);
+        targetProgress = lloO(progress, 1);
+        if (index != lineIndex) {
+            fe = lineIndex != Integer.MIN_VALUE && index == lineIndex + 1;
+            fd = fe ? oldFirst : null;
+            fg = ff;
+            lineIndex = index;
+            fc = now;
+            fb = Math.min(fb, targetProgress);
+            if (targetProgress < .2f) fb = 0;
+        }
+    }
+
+    /**
+     * The mode is driven by the driver's request, never by whether the player happened to publish
+     * a lyric line for this instant. Gating this on {@code f38[2]/f38[3]} made the cover/lyric
+     * button flip its label while the cluster stayed on the cover whenever the lyric payload was
+     * absent or blank (e.g. QQ Music in the background while the stock map is navigating). With
+     * no rows the lyric stage paints a clear placeholder instead, so the switch is always visible.
+     */
+    @Override
+    public boolean isLyrics() {
+        return lyricsRequested;
+    }
+
+    @Override
+    public void draw(Canvas canvas, long now, float entranceProgress) {
+        drawn = true;
+        float mix = transitionProgress(now);
+        if (mix >= 1) clearSnapshot();
+        if (snapshot == null) {
+            drawLive(canvas, now, entranceProgress);
+            return;
+        }
+        snapshotPaint.setAlpha(Math.round((1 - mix) * 255));
+        canvas.drawBitmap(snapshot, null, snapshotBounds, snapshotPaint);
+        snapshotPaint.setAlpha(255);
+        if (mix > 0) {
+            int save = canvas.saveLayerAlpha(snapshotBounds, Math.round(mix * 255));
+            try {
+                drawLive(canvas, now, entranceProgress);
+            } finally {
+                canvas.restoreToCount(save);
+            }
+        }
+    }
+
+    private void drawLive(Canvas canvas, long now, float entranceProgress) {
+        float reveal = EmbraceGeometry.reveal(entranceProgress, .35f, .3f);
+        float dt = lastFrame == 0 ? 0 : Math.min(.05f, (now - lastFrame) / 1000f);
+        lastFrame = now;
+        if (Math.abs(targetProgress - fb) > .002f) {
+            fb += (1f - (float) Math.exp(-dt / .2f)) * (targetProgress - fb);
+        }
+        if (f1w != null && now - f1y >= 500) f1w = null;
+        fv = false;
+        // Fixed header: thumbnail + song title + artist sit at the same pixels in both modes.
+        drawHeader(canvas, now, reveal);
+        // One shared centre stage. Only its content changes when toggling cover <-> lyrics.
+        if (isLyrics()) {
+            drawLyricStage(canvas, now, reveal);
+        } else {
+            drawCoverStage(canvas, now, reveal,
+                    EmbraceGeometry.reveal(entranceProgress, .45f, .25f));
+        }
+    }
+
+    /**
+     * The header is identical in cover and lyrics mode. Geometry mirrors the recovered Il1l header:
+     * an 88px rounded thumbnail at y=134, title baseline 170, artist baseline 210, the whole
+     * thumbnail+text block horizontally centred on x=960. Because this method does not branch on
+     * {@link #isLyrics()}, the header cannot move when the user toggles.
+     *
+     * <p>All three vertical anchors use the shared {@link #CONTENT_LIFT} offset so the header
+     * moves with the freed top band instead of colliding with the lifted stage. HEADER_TOP (66)
+     * stays put in 0.6.88: it is the hard top boundary below {@link #GEAR_ROW_SAFE_Y} (55), and
+     * enlarging the cover/lyrics must never push any centre content above it.
+     */
+    private void drawHeader(Canvas canvas, long now, float reveal) {
+        if (reveal <= 0f) return;
+        Bitmap bitmap = f1u;
+        float thumb = (bitmap == null || bitmap.isRecycled()) ? 0f : 88f;
+        fu.setTextSize(34f);
+        float titleWidth = fu.measureText(f32);
+        fu.setTypeface(fx);
+        fu.setTextSize(26f);
+        float artistWidth = fu.measureText(f34);
+        fu.setTypeface(fw);
+        float textWidth = Math.min(centerWidth - thumb - 20f, Math.max(titleWidth, artistWidth));
+        float blockLeft = 960f - ((((thumb > 0f ? 20f : 0f) + thumb) + textWidth) / 2f);
+        if (thumb > 0f) {
+            RectF rect = f27;
+            rect.set(blockLeft, HEADER_TOP, blockLeft + thumb, thumb + HEADER_TOP);
+            canvas.save();
+            Path path = f13;
+            path.rewind();
+            path.addRoundRect(rect, 12f, 12f, Path.Direction.CW);
+            canvas.clipPath(path);
+            Paint paint = f2c;
+            paint.setShader(null);
+            alpha(reveal, 255f, paint);
+            canvas.drawBitmap(bitmap, null, rect, paint);
+            canvas.restore();
+        }
+        long age = now - f36;
+        fu.setColor(-1);
+        fu.setAlpha(Math.round(reveal * 255f));
+        fu.setTextSize(34f);
+        float textLeft = blockLeft + thumb + (thumb > 0f ? 20f : 0f);
+        IOIO(canvas, f32, textLeft, textWidth, TITLE_BASELINE, age, false);
+        fu.setTypeface(fx);
+        fu.setTextSize(26f);
+        fu.setAlpha(Math.round(191f * reveal));
+        IOIO(canvas, f34, textLeft, textWidth, ARTIST_BASELINE, age, false);
+        fu.setTypeface(fw);
+        fu.setAlpha(255);
+    }
+
+    /**
+     * Cover art in the shared centre stage. Uses the same rounded, shadowed plate the recovered
+     * OOll mode used, but pins it to {@link #STAGE_TOP}/{@link #STAGE_BOTTOM} so the artwork
+     * occupies exactly the rectangle the lyrics will occupy after a toggle.
+     */
+    private void drawCoverStage(Canvas canvas, long now, float reveal, float entrance) {
+        if (reveal <= 0f) return;
+        Bitmap current = (f1u != null && !f1u.isRecycled()) ? f1u : null;
+        float fade = lloO((now - f1y) / 500f, 1f);
+        Bitmap previous = (f1w != null && !f1w.isRecycled() && fade < 1f) ? f1w : null;
+        if (current == null && previous == null) return;
+        // Animate the plate size from the entrance reveal; settled size is exactly the stage box.
+        float grow = ((float) Math.sin(reveal * Math.PI) * .045f + .16f * reveal + .84f);
+        float half = STAGE_HALF * grow;
+        RectF rect = f27;
+        rect.set(STAGE_CX - half, STAGE_CY - half, STAGE_CX + half, STAGE_CY + half);
+        Paint shadow = f12;
+        shadow.setShader(null);
+        float shade = 26f;
+        for (int i = 4; i >= 1; i--) {
+            shadow.setColor(-16777216);
+            shadow.setAlpha(Math.round(reveal * shade));
+            float d = i, inset = 5f * d, radius = 6f * d + 14f;
+            canvas.drawRoundRect(rect.left - inset, rect.top - inset,
+                    rect.right + inset, rect.bottom + inset, radius, radius, shadow);
+            shade = 26f;
+        }
+        shadow.setAlpha(255);
+        canvas.save();
+        Path path = f13;
+        path.rewind();
+        path.addRoundRect(rect, 14f, 14f, Path.Direction.CW);
+        canvas.clipPath(path);
+        Paint paint = f2c;
+        paint.setShader(null);
+        if (previous != null) {
+            alpha(reveal * 255f, current == null ? 1f - fade : 1f, paint);
+            canvas.drawBitmap(previous, null, rect, paint);
+        }
+        if (current != null) {
+            alpha(reveal * 255f, fade, paint);
+            canvas.drawBitmap(current, null, rect, paint);
+        }
+        canvas.restore();
+        // Painted outside the cover clip so the lyric line sits between cover and spectrum
+        // instead of darkening the artwork; still part of this centre layer, so the cover/lyrics
+        // cross-fade snapshot carries it unchanged.
+        drawCoverLyricBar(canvas, now, reveal);
+    }
+
+    /**
+     * Driver request (2026-12-24): scrolling lyric strip placed in the gap between the song cover
+     * and the spectrum instead of overlaying the artwork. Cover mode only; lyrics mode keeps its
+     * clean five-row block. v0.6.165: driver asked for two lyric rows — the current line and the
+     * upcoming next line, bare white on the dashboard background (no capsule plate). When the
+     * source advances a line the pair rolls up by one row (240 ms), the current row marquees
+     * horizontally if a line is longer than the strip, and the next row is clipped static.
+     */
+    private void drawCoverLyricBar(Canvas canvas, long now, float reveal) {
+        if (reveal <= 0f) return;
+        String line = mbn(f38[2]) ? "" : f38[2];
+        String next = mbn(f38[3]) ? "" : f38[3];
+        if (line.isEmpty() && next.isEmpty()) return;
+        if (!line.equals(coverLyricLine)) {
+            coverLyricOldLine = coverLyricLine;
+            coverLyricLine = line;
+            coverLyricNextLine = next;
+            coverLyricSince = now;
+        } else {
+            coverLyricNextLine = next;
+        }
+        float left = LYRIC_STRIP_LEFT, right = LYRIC_STRIP_RIGHT;
+        float top = LYRIC_STRIP_TOP, height = LYRIC_STRIP_HEIGHT;
+        float bottom = top + height;
+        if (right - left < 80f) return;
+        float pitch = COVER_LYRIC_ROW_PITCH;
+        float roll = coverLyricOldLine == null || coverLyricOldLine.isEmpty() ? 1f
+                : Math.min(1f, Math.max(0f, (now - coverLyricSince) / 240f));
+        roll = roll * roll * (3f - 2f * roll);
+        float shift = (1f - roll) * pitch;
+        fu.setStyle(Paint.Style.FILL);
+        // v0.6.178 / v0.6.187: both rows keep the song title's 34 px BOLD type, stacked at
+        // 36 px pitch inside the taller bare strip (current + upcoming line).
+        fu.setTypeface(fw);
+        fu.setTextSize(34f);
+        fu.setTextAlign(Paint.Align.LEFT);
+        float available = right - left - 20f;
+        float base1 = top + 30f + (next.isEmpty() ? (height - pitch) / 2f : 0f);
+        float base2 = base1 + pitch;
+        int save = canvas.save();
+        try {
+            canvas.clipRect(left, top, right, bottom);
+            if (roll < 1f && coverLyricOldLine != null && !coverLyricOldLine.isEmpty()) {
+                fu.setColor(COVER_LYRIC_BASE);
+                fu.setAlpha(Math.round(222f * reveal * (1f - roll)));
+                canvas.drawText(coverLyricOldLine,
+                        rowX(coverLyricOldLine, left, right, available, now),
+                        base1 - shift, fu);
+            }
+            // Upcoming row: dimmer white, marquees horizontally with the current row and rolls
+            // into the upper slot when the LRC advances. Never carries karaoke progress.
+            if (!next.isEmpty()) {
+                fu.setColor(COVER_LYRIC_BASE);
+                fu.setAlpha(Math.round(150f * reveal * roll));
+                canvas.drawText(next, rowX(next, left, right, available, now), base2 + shift, fu);
+            }
+            if (!line.isEmpty()) {
+                float x = rowX(line, left, right, available, now);
+                float measured = fu.measureText(line);
+                float currentBase = base1 + shift;
+                float rowTop = Math.max(top, currentBase - pitch);
+                float rowBottom = Math.min(bottom, currentBase + 6f);
+                // Karaoke sweep driven by the real LRC progress already smoothed in drawLive():
+                // unsung words stay bright white, sung words roll through in the cover artwork's
+                // hue with a narrow soft leading edge. When no timed lyrics exist fb stays 0, so
+                // the line is simply white and no progress is fabricated.
+                int sungColor = coverHighlightColor();
+                fu.setColor(COVER_LYRIC_BASE);
+                fu.setAlpha(Math.round(222f * reveal * roll));
+                canvas.drawText(line, x, currentBase, fu);
+                float highlight = Math.max(0f, Math.min(1f, fb));
+                if (highlight > 0f) {
+                    float sungEdge = Math.min(right, Math.max(left, x + measured * highlight));
+                    int glowSave = canvas.save();
+                    try {
+                        canvas.clipRect(left, rowTop, Math.min(right, sungEdge + COVER_LYRIC_EDGE),
+                                rowBottom);
+                        fu.setColor(sungColor);
+                        fu.setAlpha(Math.round(140f * reveal * roll));
+                        canvas.drawText(line, x, currentBase, fu);
+                    } finally {
+                        canvas.restoreToCount(glowSave);
+                    }
+                    int sungSave = canvas.save();
+                    try {
+                        canvas.clipRect(left, rowTop, sungEdge, rowBottom);
+                        fu.setColor(sungColor);
+                        fu.setAlpha(Math.round(255f * reveal * roll));
+                        canvas.drawText(line, x, currentBase, fu);
+                    } finally {
+                        canvas.restoreToCount(sungSave);
+                    }
+                }
+            }
+        } finally {
+            canvas.restoreToCount(save);
+        }
+        fu.setTypeface(fw);
+        fu.setTextAlign(Paint.Align.CENTER);
+        fu.setAlpha(255);
+    }
+
+    /** Centres short lines, marquees long lines to the left at a steady 0.045 px/ms. */
+    private float rowX(String text, float left, float right, float available, long now) {
+        float measured = fu.measureText(text);
+        if (measured > available) {
+            float scroll = Math.min(measured - available,
+                    Math.max(0f, now - coverLyricSince - 600f) * .045f);
+            return left + 10f - scroll;
+        }
+        return left + (right - left - measured) / 2f;
+    }
+
+    /**
+     * Lyrics in the shared centre stage. OloI feeds the same vertical bounds ({@link #STAGE_TOP}..
+     * {@link #STAGE_BOTTOM}) into the reconstructed five-row painter, so the word block is
+     * centred on the very same rectangle the cover plate occupied.
+     */
+    private void drawLyricStage(Canvas canvas, long now, float reveal) {
+        if (!hasLyricRows()) {
+            drawLyricPlaceholder(canvas, reveal);
+            return;
+        }
+        // 0.6.88: slightly larger lyric type/leading to match the enlarged cover, still clipped
+        // to the same top edge so the factory gear row stays clear. v0.6.171: the driver only
+        // asked to enlarge the two-line strip under the cover, so the five-row lyrics stage
+        // returns to its calibrated 48 px / 30 px / 72 px pitch.
+        OloI((STAGE_TOP + STAGE_BOTTOM) / 2f, 72f, 48f, 30f, STAGE_TOP, STAGE_BOTTOM, centerWidth);
+        f1l = (STAGE_BOTTOM - STAGE_TOP) * .24f;
+        l0Ol(canvas, now, reveal);
+    }
+
+    private boolean hasLyricRows() {
+        for (String row : f38) if (!mbn(row)) return true;
+        return false;
+    }
+
+    /**
+     * Lyric mode with no lyric text from the player: the driver still asked for lyrics, so the
+     * stage keeps the shared geometry and says why it is empty instead of silently showing the
+     * cover again. Never triggers while any of the five rows carries text.
+     */
+    private void drawLyricPlaceholder(Canvas canvas, float reveal) {
+        if (reveal <= 0f) return;
+        fu.setTextAlign(Paint.Align.CENTER);
+        fu.setTypeface(fx);
+        fu.setTextSize(38f);
+        fu.setColor(-1);
+        fu.setAlpha(Math.round(150f * reveal));
+        float baseline = STAGE_CY - (fu.descent() + fu.ascent()) / 2f;
+        canvas.drawText("暂无歌词", STAGE_CX, baseline, fu);
+        fu.setTypeface(fw);
+        fu.setAlpha(255);
+    }
+
+    // Reconstructed l0Ol fallback for fh == null; word-timed karaoke is excluded.
+    private void l0Ol(Canvas canvas, long now, float reveal) {
+        float interpolation = 1f - easing.getInterpolation(lloO((now - fc) / 600f, 1));
+        int save = canvas.save();
+        try {
+            canvas.clipRect(960 - fk / 2, f1h, 960 + fk / 2, f1j);
+            if (interpolation > 0 && !mbn(fd)) o1Ol(canvas, fd, interpolation - 3, reveal, 0, 0);
+            for (int row = 0; row < 5; row++) {
+                String line = f38[row];
+                if (mbn(line)) continue;
+                float offset = row - 2 + interpolation;
+                if (row != 2) {
+                    o1Ol(canvas, line, offset, reveal, row == 1 && fe ? interpolation : 0,
+                            row == 1 && fe ? fg : 0);
+                    continue;
+                }
+                float y = f1d * offset + f1c;
+                float fade = lloO((f1j - y) / f1l, 1) * lloO((y - f1h) / f1l, 1);
+                float size = Math.max(0, 1 - Math.abs(offset)) * (f1e - f1f) + f1f;
+                float scale = size / f1e;
+                fu.setTextSize(f1e);
+                float measured = fu.measureText(line);
+                float window = fk / scale;
+                if (!line.equals(scrollingLine)) {
+                    scrollingLine = line;
+                    scrollStarted = now;
+                }
+                float scroll = measured > window
+                        ? Math.min(Math.max(0, measured - window),
+                                Math.max(0L, now - scrollStarted - 1000) * (.036f / scale))
+                        : 0;
+                ff = scroll * scale;
+                float x = measured > window ? 960 - window / 2 - scroll : 960 - measured / 2;
+                float baseline = y - (fu.descent() + fu.ascent()) / 2;
+                int lineSave = canvas.save();
+                try {
+                    canvas.scale(scale, scale, 960, y);
+                    fu.setColor(-1);
+                    fu.setTextAlign(Paint.Align.LEFT);
+                    fu.setAlpha(Math.round(128 * reveal * fade));
+                    canvas.drawText(line, x, baseline, fu);
+                    int highlightSave = canvas.save();
+                    try {
+                        float halfHeight = f1d / scale;
+                        canvas.clipRect(x, y - halfHeight, x + measured * fb, y + halfHeight);
+                        fu.setAlpha(Math.round(255 * reveal * fade));
+                        canvas.drawText(line, x, baseline, fu);
+                    } finally {
+                        canvas.restoreToCount(highlightSave);
+                    }
+                } finally {
+                    fu.setTextAlign(Paint.Align.CENTER);
+                    canvas.restoreToCount(lineSave);
+                }
+            }
+        } finally {
+            canvas.restoreToCount(save);
+            fu.setAlpha(255);
+        }
+    }
+
+    private static void alpha(float left, float right, Paint paint) {
+        paint.setAlpha(Math.round(left * right));
+    }
+
+    /* ORIGINAL_DRAWING_METHODS */
+}

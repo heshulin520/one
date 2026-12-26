@@ -4,7 +4,8 @@ $ErrorActionPreference = "Stop"
 $source = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\signing\debug.keystore"))
 $androidHome = Join-Path $HOME ".android"
 $destination = Join-Path $androidHome "debug.keystore"
-$expected = "B63BE06C0D1DC924B14F20E9FC6400382A09EA258EC58825A7875C42F7B53490"
+# Matches the certificate of all delivered APKs (SHA-256 b6b57444...).
+$expected = "F75B5773397977E4162D2E07149EA850320D60F4F7A7E571F3BDF403784FE6FF"
 
 if (!(Test-Path -LiteralPath $source)) {
     throw "Missing packaged debug keystore: $source"

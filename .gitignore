@@ -1,0 +1,14 @@
+# Generated / machine-local build outputs
+build/
+.gradle/
+.gradle-home/
+.idea/
+local.properties
+*.iml
+
+# Local toolchain and downloaded archives (recreate with scripts/setup-toolchain.ps1)
+.toolchain/
+
+# Local IDE / OS metadata
+.DS_Store
+Thumbs.db
